@@ -1,6 +1,6 @@
 /*
-  *  Name :        Nilsu Yıldız
-  *  Student ID :  240444020
+ *  Name:        Nilsu Yıldız
+ *  Student ID:  240444020
  */
 
 public class Ticket {
