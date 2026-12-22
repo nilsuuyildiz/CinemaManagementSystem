@@ -1,4 +1,4 @@
-# CinemaManagementSystem
+# Cinema Management System
 
 A console-based Java application for managing cinema reservations, waitlists, and cancellations with custom data structures.
 
