@@ -1,3 +1,8 @@
+/*
+  *  Name :       Nilsu Yıldız
+  *  Student ID:  240444020
+ */
+
 public class Ticket {
     private int ticketId;
     private String customerName;
