@@ -8,6 +8,8 @@ public class Main{
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
 
     public static void runTask1() {
@@ -32,19 +34,7 @@ public class Main{
         System.out.println("Active Tickets (Total: " + ticketList.getCount() + "):");
         ticketList.printList();
 
-        // 3. İkinci kez ayni biletten alinmaya calişilmis mi kontrole der
-        System.out.println("\n--- Conflict Checks ---");
-        boolean duplicateIdAdded = ticketList.addTicket(new Ticket(101, "İlke Deniz Karakaş", "Dune", "B10", "18:30"));
-        if (!duplicateIdAdded) {
-            System.out.println("Blocked: Ticket ID 101 already exists.");
-        }
-
-        boolean takenSeatAdded = ticketList.addTicket(new Ticket(106, "Çağla Kalay", "Life Is Beautiful", "a5", "20:30"));
-        if (!takenSeatAdded) {
-            System.out.println("Blocked: Seat A5 for Life Is Beautiful (20:30) is already taken.");
-        }
-
-        // 4. Biletleri (mevcut olan ve olmayan) arama
+        // 3. Biletleri (mevcut olan ve olmayan) arama
         System.out.println("\n--- Ticket Search ---");
         int searchId = 102;
         Ticket found = ticketList.findTicket(searchId);
@@ -65,16 +55,11 @@ public class Main{
         System.out.println("\n--- Ticket Removal ---");
         int[] idsToRemove = {101, 103, 105, 999};
         for (int id : idsToRemove) {
-            Ticket removed = ticketList.removeTicket(id);
-            if (removed != null) {
-                System.out.println("Ticket removed -> " + removed);
-            } else {
-                System.out.println("Ticket ID " + id + " could not be removed (not found).");
+            ticketList.removeTicket(id);
             }
-        }
 
         // 6. Listenin son hali
-        System.out.println("\n--- Updated Ticket List (Total: " + ticketList.getCount() + ") ---");
+        System.out.println("\n--- Final Ticket List (Total: " + ticketList.getCount() + ") ---");
         ticketList.printList();
     }
 
@@ -116,5 +101,55 @@ public class Main{
         // 4. Kuyrugun son durumu
         System.out.println("\n--- Remaining Waiting Queue (Total: " + seatQueue.size() + ") ---");
         seatQueue.printQueue();
+    }
+
+    public static void runTask3(){
+        System.out.println("==========================================");
+        System.out.println("TASK 3: CANCELLED TICKET STACK TEST");
+        System.out.println("==========================================");
+
+        CancellationStack cancellationStack = new CancellationStack();
+
+        // 1. Baslangicta bos yigin kontrolleri (printStack, peek ve underflow/pop testi)
+        System.out.println("\n--- Initial Empty Stack Check ---");
+        cancellationStack.printStack();
+        cancellationStack.peek();
+        cancellationStack.pop();
+
+        // 2. Yigina 5 adet iptal kaydi ekleme (push)
+        long baseTime = System.currentTimeMillis();  // Kod milisaniyeden hizli calistigi icin her kaydin zamani farkli gorunsun diye ekledim
+
+        System.out.println("\n--- Pushing 5 Cancellation Records ---");
+        cancellationStack.push(new CancellationRecord(101, "Nilsu Yıldız", baseTime));
+        cancellationStack.push(new CancellationRecord(102, "Arda Bilici", baseTime + 1000));
+        cancellationStack.push(new CancellationRecord(103, "Esma Gül Doğan", baseTime + 2000));
+        cancellationStack.push(new CancellationRecord(104, "Ece Öge", baseTime + 3000));
+        cancellationStack.push(new CancellationRecord(105, "Gülçin Kahraman", baseTime + 4000));
+
+        System.out.println("Current Cancellation Stack (Total: " + cancellationStack.size() + "):");
+        cancellationStack.printStack();
+
+        // 3. Yiginin en tepesindeki (en son iptal edilen) kayda cikarmadan bakma (peek)
+        System.out.println("\n--- Peeking Top Cancellation Record ---");
+        CancellationRecord topRecord = cancellationStack.peek();
+        if (topRecord != null) {
+            System.out.println("Top Record -> " + topRecord);
+        }
+        System.out.println("Stack size after peek: " + cancellationStack.size());
+
+        // 4. Yigindan son eklenen 2 kaydi cikarma (pop - LIFO testi)
+        System.out.println("\n--- Popping 2 Cancellation Records (LIFO) ---");
+        CancellationRecord popped1  = cancellationStack.pop();  // En tepedeki dugumu yigindan alir ve top isaretcisini bir alttaki dugume kaydirir (104 olur) count sayisini 5'ten 4'e düsürür
+        if (popped1 != null) {
+            System.out.println("Popped -> " + popped1);
+        }
+        CancellationRecord popped2 = cancellationStack.pop();
+        if (popped2 != null) {
+            System.out.println("Popped -> " + popped2);
+        }
+
+        // 5. Yiginin son halini yazdirma
+        System.out.println("\n--- Final Cancellation Stack (Total: " + cancellationStack.size() + ") ---");
+        cancellationStack.printStack();
     }
 }
