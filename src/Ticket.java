@@ -28,7 +28,7 @@ public class Ticket {
         return customerName;
     }
 
-    public String getMovieTitle() {  // private olan degiskeni okumaya yarayan getter metodu
+    public String getMovieName() {  // private olan degiskeni okumaya yarayan getter metodu
         return movieName;
     }
 
@@ -54,7 +54,7 @@ public class Ticket {
             return Integer.MAX_VALUE;   // Saat bos veya hatali girilirse siralamada en sona atar
         }
         String[] parts = showTime.split(":");  // Saati ikiye boler
-        // String deger aldigim icin bunlari en alt satırdaki islemş yapabilmek icin integer'a cevirmem lazim
+        // String deger aldigim icin bunlari en alt satırdaki islemi yapabilmek icin integer'a cevirmem lazim
         int hours = Integer.parseInt(parts[0].trim());  // Ilk parcayi integer'a cevirir
         int minutes = Integer.parseInt(parts[1].trim());  // Ikinci parcayı integer'a cevirir
         return hours * 60 + minutes;

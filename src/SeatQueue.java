@@ -29,7 +29,7 @@ public class SeatQueue {
     }
 
     public void enqueue(SeatRequest request) {  // Kuyrugun sonuna (rear) yeni bir koltuk talebi ekler
-        if (request == null) {  // Gnoderilen talep nesnesi bossa (null) hatalı veri eklememek icin metottan çık
+        if (request == null) {  // Gonderilen talep nesnesi bossa (null) hatalı veri eklememek icin metottan çık
             return;
         }
 
