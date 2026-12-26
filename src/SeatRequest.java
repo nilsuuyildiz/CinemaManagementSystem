@@ -9,7 +9,7 @@ public class SeatRequest {
     private String movieName; // Koltuk beklenilen filmin adi
     private long requestTime;  // Talebin olusturuldugu zaman (milisaniye cinsinden çok buyuk sayi tutabildigi için long kullandim)
 
-    // Yeni bir SeatRequest nesensi olusturulurken calisan constructor
+    // Yeni bir SeatRequest nesnesi olusturulurken calisan constructor
     public SeatRequest(int customerId, String movieName, long requestTime) {
         this.customerId = customerId; // Parametreden gelen customerId degerini bu nesnenin kendi alanina atar
         this.movieName = movieName;  // Parametreden gelen film adini bu nesnenin kendi alanina atar
