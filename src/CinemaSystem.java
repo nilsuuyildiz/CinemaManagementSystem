@@ -53,7 +53,6 @@ public class CinemaSystem {
     }
 
     public void printSystemState() {
-        System.out.println("--- Current System State ---");
         printActiveTickets();
         System.out.println();
         printWaitingQueue();
