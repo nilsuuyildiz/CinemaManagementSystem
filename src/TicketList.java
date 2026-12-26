@@ -27,7 +27,7 @@ public class TicketList {
         return head == null;
     }
 
-    public void addTicket(Ticket ticket) {
+    public void addTicket(Ticket ticket) {  // Bilet eklemesi yapar
         if (ticket == null) {
            return;
         }
