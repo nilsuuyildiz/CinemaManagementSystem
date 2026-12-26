@@ -29,7 +29,7 @@ public class CinemaSystem {
         cancellationStack.push(record);
     }
 
-    // Kuyrukta en onde bekleyen kisinin talebinş FIFO sirasiyla isler
+    // Kuyrukta en onde bekleyen kisinin talebini FIFO sirasiyla isler
     public void processWaitingCustomer() {  // En ondeki kisinin talebini halleden fonksiyon
         SeatRequest processed = seatQueue.dequeue();
         if (processed != null) {
@@ -60,7 +60,7 @@ public class CinemaSystem {
         printCancellationHistory();
     }
 
-    // Biletleri senas saatine göre Bubble Sort ile siralayip ciktiyi verir
+    // Biletleri seans saatine göre Bubble Sort ile siralayip ciktiyi verir
     public void printSortedTicketsByShowTime() {
         Ticket[] tickets = ticketList.toArray();
 
@@ -81,7 +81,7 @@ public class CinemaSystem {
     // Bilet dizisini saat bilgisine gore kucukten buyuge siralayan flag'li (erken bitirme) Bubble Sort metodu
     public void bubbleSortByShowTime(Ticket[] arr) {
         int n = arr.length;  // Dizideki toplam eleman sayisi alinir
-        boolean swapped;    // Bir tur bayunca yer degistirme yapilmis mi kontrol eden flag
+        boolean swapped;    // Bir tur boyunca yer degistirme yapilmis mi kontrol eden flag
 
         for (int i = 0; i < n - 1; i++) {  // Her turda en gec seans sona gider
             swapped = false;
