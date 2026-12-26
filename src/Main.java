@@ -53,20 +53,20 @@ public class Main {
             System.out.println("Ticket ID 999 not found.");
         }
 
-        // 5. Biletleri kaldir (101: baş, 103: orta, 105: son, 999: bulunamadi)
+        // 4. Biletleri kaldir (101: baş, 103: orta, 105: son, 999: bulunamadi)
         System.out.println("\n--- Ticket Removal ---");
         int[] idsToRemove = {101, 103, 105, 999};
         for (int id : idsToRemove) {
             ticketList.removeTicket(id);
         }
 
-        // 6. Listenin son hali
+        // 5. Listenin son hali
         System.out.println("\n--- Final Ticket List (Total: " + ticketList.getCount() + ") ---");
         ticketList.printList();
     }
 
     public static void runTask2() {
-        System.out.println("\n==========================================");
+        System.out.println("==========================================");
         System.out.println("TASK 2: SEAT WAITING QUEUE TEST");
         System.out.println("==========================================");
 
@@ -168,7 +168,7 @@ public class Main {
         // 1. Karisik seans saatleriyle 10 bilet ekleme
         System.out.println("\n--- Adding 10 Tickets ---");
         cinemaSystem.addTicket(new Ticket(301, "Nilsu Yıldız", "Life Is Beautiful", "A5", "20:30"));
-        cinemaSystem.addTicket(new Ticket(302, "Arda Bilici", "Dune", "B2", "14:15"));
+        cinemaSystem.addTicket(new Ticket(302, "İrem Yılmaz", "Dune", "B2", "14:15"));
         cinemaSystem.addTicket(new Ticket(303, "Esma Gül Doğan", "Inception", "C7", "18:30"));
         cinemaSystem.addTicket(new Ticket(304, "Ece Öge", "Oppenheimer", "D1", "11:00"));
         cinemaSystem.addTicket(new Ticket(305, "Gülçin Kahraman", "Interstellar", "E4", "21:15"));
@@ -178,21 +178,18 @@ public class Main {
         cinemaSystem.addTicket(new Ticket(309, "Selin Aydın", "Oppenheimer", "C3", "16:30"));
         cinemaSystem.addTicket(new Ticket(310, "Emre Şahin", "Interstellar", "D9", "10:30"));
 
-        // 2. Bekleme kuyruguna 6 koltuk talebi ekleme
-        System.out.println("\n--- Adding 6 Seat Requests ---");
+        // 2. Bekleme kuyruguna 5 koltuk talebi ekleme
+        System.out.println("\n--- Adding 5 Seat Requests ---");
         cinemaSystem.addSeatRequest(new SeatRequest(401, "Life Is Beautiful", baseTime + 1000));
         cinemaSystem.addSeatRequest(new SeatRequest(402, "Dune", baseTime + 2000));
         cinemaSystem.addSeatRequest(new SeatRequest(403, "Inception", baseTime + 3000));
         cinemaSystem.addSeatRequest(new SeatRequest(404, "Oppenheimer", baseTime + 4000));
         cinemaSystem.addSeatRequest(new SeatRequest(405, "Interstellar", baseTime + 5000));
-        cinemaSystem.addSeatRequest(new SeatRequest(406, "Dune", baseTime + 6000));
 
-        // 3. Iptal yiginina 4 iptal kaydi ekleme
-        System.out.println("\n--- Adding 4 Cancellation Records ---");
+        // 3. Iptal yiginina 2 iptal kaydi ekleme
+        System.out.println("\n--- Adding 2 Cancellation Records ---");
         cinemaSystem.addCancellationRecord(new CancellationRecord(201, "Nilsu Yıldız", baseTime + 1000));
-        cinemaSystem.addCancellationRecord(new CancellationRecord(202, "Arda Bilici", baseTime + 2000));
-        cinemaSystem.addCancellationRecord(new CancellationRecord(203, "Esma Gül Doğan", baseTime + 3000));
-        cinemaSystem.addCancellationRecord(new CancellationRecord(204, "Ece Öge", baseTime + 4000));
+        cinemaSystem.addCancellationRecord(new CancellationRecord(202, "İrem Yılmaz", baseTime + 2000));
 
         // 4. Islem oncesi sistemin genel durumunu yazdirma
         System.out.println("\n--- System State Before Processing ---");
