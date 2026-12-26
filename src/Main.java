@@ -3,13 +3,15 @@
  *  Student ID:  240444020
  */
 
-public class Main{
-    public static void main (String[] args){
+public class Main {
+    public static void main(String[] args) {
         runTask1();
         System.out.println();
         runTask2();
         System.out.println();
         runTask3();
+        System.out.println();
+        runTask4();
     }
 
     public static void runTask1() {
@@ -26,7 +28,7 @@ public class Main{
         // 2. 5 tane bilet ekler
         System.out.println("\n--- Adding 5 Tickets ---");
         ticketList.addTicket(new Ticket(101, "Nilsu Yıldız", "Life Is Beautiful", "A5", "20:30"));
-        ticketList.addTicket(new Ticket(102, "Arda Bilici", "Life Is Beautiful", "A6", "20:30"));
+        ticketList.addTicket(new Ticket(102, "İrem Yılmaz", "Life Is Beautiful", "A6", "20:30"));
         ticketList.addTicket(new Ticket(103, "Esma Gül Doğan", "Dune", "B9", "18:30"));
         ticketList.addTicket(new Ticket(104, "Ece Öge", "Inception", "C4", "15:00"));
         ticketList.addTicket(new Ticket(105, "Gülçin Kahraman", "Oppenheimer", "D8", "21:15"));
@@ -56,14 +58,14 @@ public class Main{
         int[] idsToRemove = {101, 103, 105, 999};
         for (int id : idsToRemove) {
             ticketList.removeTicket(id);
-            }
+        }
 
         // 6. Listenin son hali
         System.out.println("\n--- Final Ticket List (Total: " + ticketList.getCount() + ") ---");
         ticketList.printList();
     }
 
-    public static void runTask2(){
+    public static void runTask2() {
         System.out.println("\n==========================================");
         System.out.println("TASK 2: SEAT WAITING QUEUE TEST");
         System.out.println("==========================================");
@@ -103,7 +105,7 @@ public class Main{
         seatQueue.printQueue();
     }
 
-    public static void runTask3(){
+    public static void runTask3() {
         System.out.println("==========================================");
         System.out.println("TASK 3: CANCELLED TICKET STACK TEST");
         System.out.println("==========================================");
@@ -121,7 +123,7 @@ public class Main{
 
         System.out.println("\n--- Pushing 5 Cancellation Records ---");
         cancellationStack.push(new CancellationRecord(101, "Nilsu Yıldız", baseTime));
-        cancellationStack.push(new CancellationRecord(102, "Arda Bilici", baseTime + 1000));
+        cancellationStack.push(new CancellationRecord(102, "İrem Yılmaz", baseTime + 1000));
         cancellationStack.push(new CancellationRecord(103, "Esma Gül Doğan", baseTime + 2000));
         cancellationStack.push(new CancellationRecord(104, "Ece Öge", baseTime + 3000));
         cancellationStack.push(new CancellationRecord(105, "Gülçin Kahraman", baseTime + 4000));
@@ -139,7 +141,7 @@ public class Main{
 
         // 4. Yigindan son eklenen 2 kaydi cikarma (pop - LIFO testi)
         System.out.println("\n--- Popping 2 Cancellation Records (LIFO) ---");
-        CancellationRecord popped1  = cancellationStack.pop();  // En tepedeki dugumu yigindan alir ve top isaretcisini bir alttaki dugume kaydirir (104 olur) count sayisini 5'ten 4'e düsürür
+        CancellationRecord popped1 = cancellationStack.pop();  // En tepedeki dugumu yigindan alir ve top isaretcisini bir alttaki dugume kaydirir (104 olur) count sayisini 5'ten 4'e düsürür
         if (popped1 != null) {
             System.out.println("Popped -> " + popped1);
         }
@@ -151,5 +153,63 @@ public class Main{
         // 5. Yiginin son halini yazdirma
         System.out.println("\n--- Final Cancellation Stack (Total: " + cancellationStack.size() + ") ---");
         cancellationStack.printStack();
+    }
+
+    public static void runTask4() {
+        System.out.println("==========================================");
+        System.out.println("TASK 4: INTEGRATED CINEMA MANAGEMENT SYSTEM TEST");
+        System.out.println("==========================================");
+
+        CinemaSystem cinemaSystem = new CinemaSystem();
+
+        // Zaman damgalari farkli gorunsun diye baslangic zamani
+        long baseTime = System.currentTimeMillis();
+
+        // 1. Karisik seans saatleriyle 10 bilet ekleme
+        System.out.println("\n--- Adding 10 Tickets ---");
+        cinemaSystem.addTicket(new Ticket(301, "Nilsu Yıldız", "Life Is Beautiful", "A5", "20:30"));
+        cinemaSystem.addTicket(new Ticket(302, "Arda Bilici", "Dune", "B2", "14:15"));
+        cinemaSystem.addTicket(new Ticket(303, "Esma Gül Doğan", "Inception", "C7", "18:30"));
+        cinemaSystem.addTicket(new Ticket(304, "Ece Öge", "Oppenheimer", "D1", "11:00"));
+        cinemaSystem.addTicket(new Ticket(305, "Gülçin Kahraman", "Interstellar", "E4", "21:15"));
+        cinemaSystem.addTicket(new Ticket(306, "Kerem Yılmaz", "Inception", "A8", "15:00"));
+        cinemaSystem.addTicket(new Ticket(307, "Zeynep Kaya", "Dune", "B6", "12:45"));
+        cinemaSystem.addTicket(new Ticket(308, "Mert Demir", "Life Is Beautiful", "A6", "20:30"));
+        cinemaSystem.addTicket(new Ticket(309, "Selin Aydın", "Oppenheimer", "C3", "16:30"));
+        cinemaSystem.addTicket(new Ticket(310, "Emre Şahin", "Interstellar", "D9", "10:30"));
+
+        // 2. Bekleme kuyruguna 6 koltuk talebi ekleme
+        System.out.println("\n--- Adding 6 Seat Requests ---");
+        cinemaSystem.addSeatRequest(new SeatRequest(401, "Life Is Beautiful", baseTime + 1000));
+        cinemaSystem.addSeatRequest(new SeatRequest(402, "Dune", baseTime + 2000));
+        cinemaSystem.addSeatRequest(new SeatRequest(403, "Inception", baseTime + 3000));
+        cinemaSystem.addSeatRequest(new SeatRequest(404, "Oppenheimer", baseTime + 4000));
+        cinemaSystem.addSeatRequest(new SeatRequest(405, "Interstellar", baseTime + 5000));
+        cinemaSystem.addSeatRequest(new SeatRequest(406, "Dune", baseTime + 6000));
+
+        // 3. Iptal yiginina 4 iptal kaydi ekleme
+        System.out.println("\n--- Adding 4 Cancellation Records ---");
+        cinemaSystem.addCancellationRecord(new CancellationRecord(201, "Nilsu Yıldız", baseTime + 1000));
+        cinemaSystem.addCancellationRecord(new CancellationRecord(202, "Arda Bilici", baseTime + 2000));
+        cinemaSystem.addCancellationRecord(new CancellationRecord(203, "Esma Gül Doğan", baseTime + 3000));
+        cinemaSystem.addCancellationRecord(new CancellationRecord(204, "Ece Öge", baseTime + 4000));
+
+        // 4. Islem oncesi sistemin genel durumunu yazdirma
+        System.out.println("\n--- System State Before Processing ---");
+        cinemaSystem.printSystemState();
+
+        // 5. Kuyrukta bekleyen 4 musterinin talebini FIFO sirasiyla isleme
+        System.out.println("\n--- Processing 4 Waiting Customers ---");
+        for (int i = 1; i <= 4; i++) {
+            cinemaSystem.processWaitingCustomer();
+        }
+
+        // 6. Kuyruk islendikten sonra sistemin guncel durumunu yazdirma
+        System.out.println("\n--- Updated System State ---");
+        cinemaSystem.printSystemState();
+
+        // 7. Tum biletleri seans saatine gore siralayip yazdirma
+        System.out.println("\n--- Tickets Sorted by Showtime ---");
+        cinemaSystem.printSortedTicketsByShowTime();
     }
 }
