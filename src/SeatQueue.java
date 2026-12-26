@@ -16,8 +16,8 @@ public class SeatQueue {
         }
     }
 
-    Node front, rear;  // front: kuyrugun en onundeki (ilk cikacak) dugum; rear: en arkasindaki (son eklenen) dugum
-    int count;  // Kuyrukta o an kac tane bekleme talebi oldugunu tutan sayac
+    private Node front, rear;  // front: kuyrugun en onundeki (ilk cikacak) dugum; rear: en arkasindaki (son eklenen) dugum
+    private int count;  // Kuyrukta o an kac tane bekleme talebi oldugunu tutan sayac
 
     public SeatQueue() {  // Bos bir SeatQueue olusturuldugunda calisan constructor
         front = rear = null;
@@ -63,7 +63,7 @@ public class SeatQueue {
         return removed;
     }
 
-    public SeatRequest getfront() {   // Kuyrugun en basındaki talebi silmeden (cikarmadan) goruntuler
+    public SeatRequest getFront() {   // Kuyrugun en basındaki talebi silmeden (cikarmadan) goruntuler
         if (isEmpty()) {
             System.out.println("Queue is empty");
             return null;

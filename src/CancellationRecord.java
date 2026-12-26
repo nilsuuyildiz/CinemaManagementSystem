@@ -24,11 +24,11 @@ public class CancellationRecord {
         return customerName;          // Bileti iptal eden kisinin adini geri dondurur
     }
 
-    public long getCancellationTime() {  // private olan cancellationTime bilgisni disaridan okumak icin getter metodu
-        return cancellationTime;        // Iptal zaman dangasını geri dondurur
+    public long getCancellationTime() {  // private olan cancellationTime bilgisini disaridan okumak icin getter metodu
+        return cancellationTime;        // Iptal zaman damgasını geri dondurur
     }
 
-    // Object sinifindan miras alinan toString() metodunu ozellestigini bildirir
+    // Object sinifindan miras alinan toString() metodunu ozellestirildigini bildirir
     @Override
     public String toString() {
         return "Ticket ID: " + ticketId + " | Customer Name: " + customerName + " | Cancellation Time: " + cancellationTime;

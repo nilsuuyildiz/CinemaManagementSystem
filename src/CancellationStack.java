@@ -20,7 +20,7 @@ public class CancellationStack {
     private Node top;    // Yiginin en tepesindeki (LIFO olan) dugum
     private int count;  // Yiginda o an kaç tane iptalin oldugunu tutan sayac
 
-    // Bos bir ConcellationStack olusturuldugunda calisan constructor
+    // Bos bir CancellationStack olusturuldugunda calisan constructor
     public CancellationStack() {
         this.top = null;
         this.count = 0;
@@ -38,7 +38,7 @@ public class CancellationStack {
 
         Node newNode = new Node(record);  // Gelen iptal kaydini icine koyarak yeni bir dugum olusturur
         newNode.next = top;              // Yeni dugumun altina (next), su anki tepe dugumunu (top) baglar
-        top = newNode;                  // Artık en tepeye yeni eklenen dugum olduğu icin top isaretcisini ona kaydirir ve bu satirin usteki satirdan sonra olmasi lazim yoksa eski top kaybolur
+        top = newNode;                  // Artık en tepeye yeni eklenen dugum olduğu icin top isaretcisini ona kaydirir ve bu satirin ustteki satirdan sonra olmasi lazim yoksa eski top kaybolur
         count++;
     }
 
