@@ -52,7 +52,7 @@ public class CinemaSystem {
         cancellationStack.printStack();
     }
 
-    public void printSystemState() {  // Tum durumlari yazdirir
+    public void printSystemState() {
         printActiveTickets();
         System.out.println();
         printWaitingQueue();
