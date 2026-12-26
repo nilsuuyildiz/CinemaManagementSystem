@@ -56,7 +56,7 @@ public class SeatQueue {
         front = front.next;               // front isaretcisini bir sonraki dugume kaydır (eski ilk dugum kuyruktan koparilir)
 
         if  (front == null) {            // Eger son kalan elemani da cıkardıysak front null olmustur; rear i da null yaparak tutarliligi koru
-            return null;
+            rear = null;
         }
 
         count--;
