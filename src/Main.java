@@ -3,9 +3,11 @@
  *  Student ID:  240444020
  */
 
-public class Main {
-    public static void main(String[] args) {
+public class Main{
+    public static void main (String[] args){
         runTask1();
+        System.out.println();
+        runTask2();
     }
 
     public static void runTask1() {
@@ -74,5 +76,45 @@ public class Main {
         // 6. Listenin son hali
         System.out.println("\n--- Updated Ticket List (Total: " + ticketList.getCount() + ") ---");
         ticketList.printList();
+    }
+
+    public static void runTask2(){
+        System.out.println("\n==========================================");
+        System.out.println("TASK 2: SEAT WAITING QUEUE TEST");
+        System.out.println("==========================================");
+
+        SeatQueue seatQueue = new SeatQueue();
+        long baseTime = System.currentTimeMillis();   // Taleplere sirali ve farkli zaman damgalari (timestamp) verebilmek icin anlik zamani milisaniye cinsinden baslangic referansi olarak alir
+
+        // 1. Boş kuyruk kontrolu
+        System.out.println("\n--- Initial Empty Queue Check ---");
+        seatQueue.printQueue();
+
+        // 2. 8 koltuk talebi ekle
+        System.out.println("\n--- Adding 8 Seat Requests ---");
+        seatQueue.enqueue(new SeatRequest(201, "Life Is Beautiful", baseTime + 1000));
+        seatQueue.enqueue(new SeatRequest(202, "Dune", baseTime + 2000));
+        seatQueue.enqueue(new SeatRequest(203, "Inception", baseTime + 3000));
+        seatQueue.enqueue(new SeatRequest(204, "Oppenheimer", baseTime + 4000));
+        seatQueue.enqueue(new SeatRequest(205, "Interstellar", baseTime + 5000));
+        seatQueue.enqueue(new SeatRequest(206, "Life Is Beautiful", baseTime + 6000));
+        seatQueue.enqueue(new SeatRequest(207, "Dune", baseTime + 7000));
+        seatQueue.enqueue(new SeatRequest(208, "Inception", baseTime + 8000));
+
+        System.out.println("Waiting Queue (Total: " + seatQueue.size() + "):");
+        seatQueue.printQueue();
+
+        // 3. 3 istegi isleyin (kuyruktan cikarin)
+        System.out.println("\n--- Processing (Dequeue) 3 Requests ---");
+        for (int i = 1; i <= 3; i++) {
+            SeatRequest processed = seatQueue.dequeue();
+            if (processed != null) {
+                System.out.println("Processed #" + i + " -> " + processed);
+            }
+        }
+
+        // 4. Kuyrugun son durumu
+        System.out.println("\n--- Remaining Waiting Queue (Total: " + seatQueue.size() + ") ---");
+        seatQueue.printQueue();
     }
 }
