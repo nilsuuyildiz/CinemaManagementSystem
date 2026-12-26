@@ -91,7 +91,7 @@ public class SeatQueue {
 
         Node currNode = front;                  // Yazdirmaya kuyrugun en onundeki dugumden basla
         while (currNode != null) {             // Kuyrugun sonuna (null) ulasana kadar dugumleri sirayla gez
-            System.out.print(currNode.data);  // SeatRequest icindeki toString() metodunu kullanarak ekrana bas
+            System.out.println(currNode.data);  // SeatRequest icindeki toString() metodunu kullanarak ekrana bas
             currNode = currNode.next;        // Bir sonraki dugume ilerle
         }
     }
