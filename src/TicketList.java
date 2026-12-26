@@ -29,7 +29,7 @@ public class TicketList {
 
     public void addTicket(Ticket ticket) {  // Listeye bilet eklemesi yapar
         if (ticket == null) {
-           return;
+            return;
         }
 
         Node newNode = new Node(ticket);  // Gelen bileti icine alarak yeni bir dugum olusturur
@@ -94,6 +94,25 @@ public class TicketList {
         }
 
         return count;
+    }
+
+    public int size() {  // Diger siniflarla uyumlu olmasi icin toplam bilet sayisini dondurur
+        return getCount();
+    }
+
+    // Bagli listedeki tum biletleri siralamak icin standart diziye aktarir - O(n)
+    public Ticket[] toArray() {  // Linked listte dogrudan indeks olmadigi icin indeksle siralama yapabilmek, orijinal listenin sirasini bozmamak ve encapsulation'i korumak icin ekledim
+        Ticket[] ticketArray = new Ticket[getCount()];  //Listedeki bilet sayisi kadar boyutta dizi olusturur
+        Node currNode = head;
+        int index = 0;
+
+        while (currNode != null) {  // Listedeki null'a ulaşana kadar biletleri diziye kopyalar
+            ticketArray[index] = currNode.data;
+            currNode = currNode.next;
+            index++;
+        }
+
+        return ticketArray;
     }
 
     public void printList() {  // Listedeki tum aktif biletleri bastan sona yazdirir - O(n)

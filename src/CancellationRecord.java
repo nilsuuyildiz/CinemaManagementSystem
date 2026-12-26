@@ -31,7 +31,7 @@ public class CancellationRecord {
     // Object sinifindan miras alinan toString() metodunu ozellestigini bildirir
     @Override
     public String toString() {
-        return "Ticket ID: " + ticketId + "| Customer Name: " + customerName + "| Cancellation Time: " + cancellationTime;
+        return "Ticket ID: " + ticketId + " | Customer Name: " + customerName + " | Cancellation Time: " + cancellationTime;
     }
 }
 

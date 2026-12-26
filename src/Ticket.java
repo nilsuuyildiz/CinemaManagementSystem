@@ -3,63 +3,68 @@
  *  Student ID:  240444020
  */
 
+// Sinema biletinin bilgilerini tutan sinif
 public class Ticket {
-    private int ticketId;
-    private String customerName;
-    private String movieTitle;
-    private String seatNumber;
-    private String showTime;  // Format: HH:mm (e.g. , "20.30")
+    private int ticketId;          // ID numarasi
+    private String customerName;  // Alan kisinin adi
+    private String movieName;    // Filmin adi
+    private String seatNumber;  // Koltuk numarasi
+    private String showTime;  // Filmin seans saati
 
-    public Ticket(int ticketId, String customerName, String movieTitle, String seatNumber, String showTime) {
+    // Yeni bir Ticket nesnesi olusturulurken calisan constructor
+    public Ticket(int ticketId, String customerName, String movieName, String seatNumber, String showTime) {
         this.ticketId = ticketId;
         this.customerName = customerName;
-        this.movieTitle = movieTitle;
+        this.movieName = movieName;
         this.seatNumber = seatNumber;
         this.showTime = showTime;
     }
-    public int getTicketId() {
+
+    public int getTicketId() {  // private olan degiskeni okumaya yarayan getter metodu
         return ticketId;
     }
 
-    public String getCustomerName() {
+    public String getCustomerName() {  // private olan degiskeni okumaya yarayan getter metodu
         return customerName;
     }
 
-    public String getMovieTitle() {
-        return movieTitle;
+    public String getMovieTitle() {  // private olan degiskeni okumaya yarayan getter metodu
+        return movieName;
     }
 
-    public String getSeatNumber() {
+    public String getSeatNumber() {  // private olan degiskeni okumaya yarayan getter metodu
         return seatNumber;
     }
 
-    public String getShowTime() {
+    public String getShowTime() {  // private olan degiskeni okumaya yarayan getter metodu
         return showTime;
     }
 
-    public void setSeatNumber(String seatNumber) {
+    public void setSeatNumber(String seatNumber) {  // Sonradan guncelleme yapabilmek icin setter metodu yazmamiz lazim
         this.seatNumber = seatNumber;
     }
 
-    public void setShowTime(String showTime) {
+    public void setShowTime(String showTime) {  // Sonradan guncelleme yapabilmek icin setter metodu yazmamiz lazim
         this.showTime = showTime;
     }
 
-    // Convert HH:mm to minutes.
+    // Siralama yaparken saatler karismasin diye hepsini toplam dakikaya ceviririz
     public int getShowTimeInMinutes() {
         if (showTime == null || !showTime.contains(":")) {
-            return Integer.MAX_VALUE;
+            return Integer.MAX_VALUE;   // Saat bos veya hatali girilirse siralamada en sona atar
         }
-        String[] parts = showTime.split(":");
-        int hours = Integer.parseInt(parts[0].trim());
-        int minutes = Integer.parseInt(parts[1].trim());
+        String[] parts = showTime.split(":");  // Saati ikiye boler
+        // String deger aldigim icin bunlari en alt satırdaki islemş yapabilmek icin integer'a cevirmem lazim
+        int hours = Integer.parseInt(parts[0].trim());  // Ilk parcayi integer'a cevirir
+        int minutes = Integer.parseInt(parts[1].trim());  // Ikinci parcayı integer'a cevirir
         return hours * 60 + minutes;
     }
 
+    // Object sinifindan alinan toString() metodunu ozellestiririz
     @Override
     public String toString() {
         return "Ticket ID: " + ticketId
-                + " | Movie: " + movieTitle
+                + " | Movie: " + movieName
                 + " | Showtime: " + showTime
                 + " | Seat: " + seatNumber
                 + " | Customer: " + customerName;
