@@ -3,20 +3,20 @@
  *  Student ID:  240444020
  */
 
-// Koltugu belli olmayan birinin bekleme talebinin bilgileri
+// Koltugu belli olmayan birinin bekleme talebinin bilgileri icin olusturulmus sinif
 public class SeatRequest {
-    private int customerId;  // Koltuk talep eden birinin ID numarası
-    private String movieName; // Koltuk beklenilen filmin adi
-    private long requestTime;  // Talebin olusturuldugu zaman (milisaniye cinsinden çok buyuk sayi tutabildigi için long kullandim)
+    private int customerId;      // Koltuk talep eden birinin ID numarası
+    private String movieName;   // Koltuk beklenilen filmin adi
+    private long requestTime;  // Talep olusturulma zamani (degerler milisaniye cinsinden oldugu icin long kullandim)
 
-    // Yeni bir SeatRequest nesnesi olusturulurken calisan constructor
+    // Gelen parametreleri sinifa set etmek icin yaptim
     public SeatRequest(int customerId, String movieName, long requestTime) {
-        this.customerId = customerId; // Parametreden gelen customerId degerini bu nesnenin kendi alanina atar
-        this.movieName = movieName;  // Parametreden gelen film adini bu nesnenin kendi alanina atar
-        this.requestTime = requestTime;  // Parametreden gelen zamani bu nesnenin kendi alanina atar
+        this.customerId = customerId;
+        this.movieName = movieName;
+        this.requestTime = requestTime;
     }
 
-    // Burdaki 3 getter metodunun amaci: Yazilan degiskeni diger siniflardan okuyabilmek
+    // Burdaki 3 getter metodunun amaci yazilan degiskeni diger siniflardan okuyabilmek
     public int getCustomerId() {
         return customerId;
     }
@@ -29,7 +29,7 @@ public class SeatRequest {
         return requestTime;
     }
 
-    // toString() metodunu kendi formatimizla ozellestiririz
+    // Object sinifindan alinan toString() metodunu ozellestirdim
     @Override
     public String toString() {
         return "Customer ID: " + customerId + " | Movie Name: " + movieName + " | Request Time: " + requestTime;
