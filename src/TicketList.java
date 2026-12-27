@@ -3,21 +3,23 @@
  *  Student ID:  240444020
  */
 
-//Singly link list
+// Listeleri yonetmek icin olusturulmus sinif
 public class TicketList {
 
     // Bagli listedeki her bir dugumu temsil eden ic sinif
     class Node {
-        Ticket data; // Dugumun icinde saklanan bilet nesnesi
+        Ticket data; // Dugumun icindeki bilet nesnesi
         Node next;  // Referans yani kendinden sonraki gelen dugumu gosteren baglanti
 
-        Node(Ticket data) {  //Constructor
+        // Constructor
+        Node(Ticket data) {
             this.data = data;
             this.next = null;
         }
     }
 
-    private Node head;  // Bagli listenin basindaki dugumu gosteren isaretci
+    // Bagli listenin basindaki dugumu gosteren isaretci
+    private Node head;
 
     public TicketList() {  // Bos bir TicketList olusturuldugunda calisan constructor
         this.head = null;
@@ -32,38 +34,40 @@ public class TicketList {
             return;
         }
 
-        Node newNode = new Node(ticket);  // Gelen bileti icine alarak yeni bir dugum olusturur
+        // Gelen bileti icine alarak yeni bir dugum olusturur
+        Node newNode = new Node(ticket);
 
-        if (head == null) {  // Eger liste bossa, yeni dugum dogrudan listede head olur
+        if (head == null) {  // Eger liste bossa yeni dugum dogrudan listede head olur
             head = newNode;
             return;
         }
 
-        Node currNode = head;  // Liste bos degilse son dugume kadar ilerlenir
+        Node currNode = head;       // Liste bos degilse son dugume kadar ilerlenir
         while (currNode.next != null) {
             currNode = currNode.next;
         }
 
-        currNode.next = newNode;  // Son dugumun next baglantisina yeni dugumu eklenir
+        currNode.next = newNode;  // Son dugumun next baglantisina yeni dugum eklenir
     }
 
-    public boolean removeTicket(int id) {  // Verilen ticketId degerine sahip bileti listeden siler - O(n)
+    // Verilen ticketId degerine sahip bileti listeden siler - O(n)
+    public boolean removeTicket(int id) {
         Node currNode = head;
         Node prev = null;
 
-        if (currNode != null && currNode.data.getTicketId() == id) {  // Silinecek bilet listenin head kısmındaysa
+        if (currNode != null && currNode.data.getTicketId() == id) {  // Silinecek bilet, listenin head kısmındaysa
             head = currNode.next;
             System.out.println("Ticket ID " + id + " found and deleted.");
             return true;
         }
 
-        while (currNode != null && currNode.data.getTicketId() != id) {  // Silinecek bilet ortada veya sondaysa, ID eslesene kadar listede ilerlenir
-            prev = currNode;  // Bir sonraki adima gecmeden once mevcut dugumu prev olarak sakla
+        while (currNode != null && currNode.data.getTicketId() != id) {  // Silinecek bilet ortada veya sondaysa, ID bulunana kadar listede ilerlenir
+            prev = currNode;                                            // Bir sonraki adima gecmeden once mevcut dugumu prev olarak saklar
             currNode = currNode.next;
         }
 
-        if (currNode != null) {  // Eger bilet bulunduysa currNode null degildir ve aradaki dugumu listeden koparır
-            prev.next = currNode.next;  // Onceki dugumu silinen dugumun sonrasina bagladım
+        if (currNode != null) {          // Eger bilet bulunduysa currNode null degildir ve aradaki dugumu listeden koparır
+            prev.next = currNode.next;  // Onceki dugumu, silinen dugumun sonrasina bagladım
             System.out.println("Ticket ID " + id + " found and deleted.");
             return true;
         }
@@ -72,10 +76,11 @@ public class TicketList {
         return false;
     }
 
-    public Ticket findTicket(int id) {  // Verilen ticketId degerine sahip bileti arar ve bulursa bileti dondurur - O(n)
+    // Verilen ticketId degerine sahip bileti arar ve bulursa bileti dondurur - O(n)
+    public Ticket findTicket(int id) {
         Node currNode = head;
 
-        while (currNode != null) {  // Listede null kismina ulasana kadar dugumleri sirayla gezer
+        while (currNode != null) {       // Listede null kismina ulasana kadar dugumleri sirayla gezer
             if (currNode.data.getTicketId() == id) {
                 return currNode.data;
             }
@@ -84,7 +89,8 @@ public class TicketList {
         return null;
     }
 
-    public int getCount() {  // Listede bulunan aktif bilet sayisini hesaplar ve dondurur - O(n)
+    // Listede bulunan aktif bilet sayisini hesaplar ve dondurur - O(n)
+    public int getCount() {
         Node currNode = head;
         int count = 0;
 
@@ -101,12 +107,12 @@ public class TicketList {
     }
 
     // Bagli listedeki tum biletleri siralamak icin standart diziye aktarir - O(n)
-    public Ticket[] toArray() {  // Linked listte dogrudan indeks olmadigi icin indeksle siralama yapabilmek, orijinal listenin sirasini bozmamak ve encapsulation'i korumak icin ekledim
-        Ticket[] ticketArray = new Ticket[getCount()];  //Listedeki bilet sayisi kadar boyutta dizi olusturur
+    public Ticket[] toArray() {                          // Linked listte dogrudan indeks olmadigi icin indeksle siralama yapabilmek, orijinal listenin sirasini bozmamak ve encapsulationi korumak icin ekledim
+        Ticket[] ticketArray = new Ticket[getCount()];  // Listedeki bilet sayisi kadar boyutta dizi olusturur
         Node currNode = head;
         int index = 0;
 
-        while (currNode != null) {  // Listedeki null'a ulaşana kadar biletleri diziye kopyalar
+        while (currNode != null) {  // Listedeki nulla ulaşana kadar biletleri diziye kopyalar
             ticketArray[index] = currNode.data;
             currNode = currNode.next;
             index++;
@@ -115,15 +121,17 @@ public class TicketList {
         return ticketArray;
     }
 
-    public void printList() {  // Listedeki tum aktif biletleri bastan sona yazdirir - O(n)
+    // Listedeki tum aktif biletleri bastan sona yazdirir - O(n)
+    public void printList() {
         if (isEmpty()) {
             System.out.println("Ticket list is empty");
             return;
         }
 
-        Node currNode = head;  // Yazdirmaya listenin head inden baslatir
+        // Yazdirmaya listenin head kismindan baslatir
+        Node currNode = head;
 
-        while (currNode != null) {  // Listede null kismina ulasana kadar tum biletleri alt alta yazdirir
+        while (currNode != null) {               // Listede null kismina ulasana kadar tum biletleri alt alta yazdirir
             System.out.println(currNode.data);  // Ticket icindeki toString() metodunu kullanarak yazdirir
             currNode = currNode.next;
         }
