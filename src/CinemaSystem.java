@@ -30,29 +30,32 @@ public class CinemaSystem {
     }
 
     // Kuyrukta en onde bekleyen kisinin talebini FIFO sirasiyla isler
-    public void processWaitingCustomer() {  // En ondeki kisinin talebini halleden fonksiyon
+    public void processWaitingCustomer() {       // En ondeki kisinin talebini halleden fonksiyon
         SeatRequest processed = seatQueue.dequeue();
         if (processed != null) {
             System.out.println("Processed waiting customer -> " + processed);
         }
     }
 
-    public void printActiveTickets() {   // Tum aktif biletleri cikti verir
+    // Tum aktif biletleri cikti verir
+    public void printActiveTickets() {
         System.out.println("Active Tickets (Total: " + ticketList.size() + "):");
         ticketList.printList();    // Bagli listedeki tum biletleri sirasiyla cikti verir
     }
 
-    public void printWaitingQueue() {  // Kuyrukta bekleyen tum koltuk taleplerini cikti verir
+    // Kuyrukta bekleyen tum koltuk taleplerini cikti verir
+    public void printWaitingQueue() {
         System.out.println("Waiting Queue (Total: " + seatQueue.size() + "):");
         seatQueue.printQueue();
     }
 
-    public void printCancellationHistory() {  // Yigindaki tum iptal kayitlarini cikti verir
+    // Yigindaki tum iptal kayitlarini cikti verir
+    public void printCancellationHistory() {
         System.out.println("Cancellation History (Total: " + cancellationStack.size() + "):");
         cancellationStack.printStack();
     }
 
-    public void printSystemState() {  // Tum durumlari yazdirir
+    public void printSystemState() {
         printActiveTickets();
         System.out.println();
         printWaitingQueue();
@@ -73,27 +76,28 @@ public class CinemaSystem {
         bubbleSortByShowTime(tickets);
 
         System.out.println("Tickets Sorted by Showtime (Bubble Sort - Total: " + tickets.length + "):");
-        for (int i = 0; i < tickets.length; i++) {  // Siralanmiş dizideki her bir elemani tek tek gezer
+        for (int i = 0; i < tickets.length; i++) {    // Siralanmiş dizideki her bir elemani tek tek gezer
             System.out.println(tickets[i]);
         }
     }
 
-    // Bilet dizisini saat bilgisine gore kucukten buyuge siralayan flag'li (erken bitirme) Bubble Sort metodu
+    // Bilet dizisini saat bilgisine gore kucukten buyuge siralar, siralama bittiginde erken durur (Bubble Sort metodu)
     public void bubbleSortByShowTime(Ticket[] arr) {
         int n = arr.length;  // Dizideki toplam eleman sayisi alinir
         boolean swapped;    // Bir tur boyunca yer degistirme yapilmis mi kontrol eden flag
 
         for (int i = 0; i < n - 1; i++) {  // Her turda en gec seans sona gider
             swapped = false;
-            for (int j = 0; j < n - i - 1; j++) {  // Yan yana duran biletleri kiyaslar
+            for (int j = 0; j < n - i - 1; j++) {                                           // Yan yana duran biletleri kiyaslar
                 if (arr[j].getShowTimeInMinutes() > arr[j + 1].getShowTimeInMinutes()) {   // Onceki saat sonrakinden buyukse
-                    Ticket temp = arr[j];    // Ilk bileti gecici (temp) tutar
-                    arr[j] = arr[j + 1];    // Kucuk saati one tasir
-                    arr[j + 1] = temp;     // Buyuk saati arkaya koyar
+                    Ticket temp = arr[j];                                                 // Ilk bileti gecici (temp) tutar
+                    arr[j] = arr[j + 1];                                                 // Kucuk saati one tasir
+                    arr[j + 1] = temp;                                                  // Buyuk saati arkaya koyar
                     swapped = true;
                 }
             }
-            if (!swapped) {   // Eger bu turda swapped olmadiysa dizi zaten siralidir
+            // Eger bu turda swapped olmadiysa dizi zaten siralidir
+            if (!swapped) {
                 break;
             }
         }
