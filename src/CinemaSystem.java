@@ -17,9 +17,20 @@ public class CinemaSystem {
         this.cancellationStack = new CancellationStack();  // Bos iptal kaydi yigini
     }
 
+    // Sisteme yeni bilet eklerken once koltuk dolu mu diye bakar
     public void addTicket(Ticket ticket) {
+        if (ticket == null) {
+            return;
+        }
+        // Ayni film, saat ve koltuk daha once alinmissa uyari verip eklemez
+        if (isSeatTaken(ticket.getMovieName(), ticket.getShowTime(), ticket.getSeatNumber())) {
+            System.out.println("Error: Seat " + ticket.getSeatNumber() + " for "
+                    + ticket.getMovieName() + " (" + ticket.getShowTime() + ") is already taken!");
+            return;
+        }
         ticketList.addTicket(ticket);
     }
+
 
     public void addSeatRequest(SeatRequest request) {
         seatQueue.enqueue(request);
@@ -101,5 +112,103 @@ public class CinemaSystem {
                 break;
             }
         }
+    }
+
+    // 1. verilen film, seans ve koltugun dolu olup olmadigini kontrol eder
+    public boolean isSeatTaken(String movieName, String showTime, String seatNumber) {
+        Ticket[] tickets = ticketList.toArray();                           // Aktif biletleri rahat gezebilmek icin diziye cevirir
+        for (int i = 0; i < tickets.length; i++) {
+            if (tickets[i].getMovieName().equalsIgnoreCase(movieName)     // Film adi, seans saati ve koltuk no eslesiyorsa koltuk doludur (buyuk-kucuk harf bakmaz)
+                    && tickets[i].getShowTime().equalsIgnoreCase(showTime)
+                    && tickets[i].getSeatNumber().equalsIgnoreCase(seatNumber)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // 2. Secilen film ve seans icin koltuk duzenini konsola cizer
+    public void printSeatMap(String movieName, String showTime) {
+        char[] rows = {'A', 'B', 'C', 'D', 'E'};     // Salonun sira harflerini ve her siradaki koltuk sayisini tanimlar
+        int cols = 10;
+
+        // Harita basligini ve perde yazisini cikti verir
+        System.out.println("\n--- Seat Map: " + movieName + " (" + showTime + ") ---");
+        System.out.println("              [ SCREEN ]");
+
+        // A'dan E'ye kadar her sira icin dongu kurar
+        for (int r = 0; r < rows.length; r++) {
+            System.out.print("Row " + rows[r] + ": ");   // Sira adini yazdirir
+            // Siradaki 1'den 10'a kadar olan koltuklari gezer
+            for (int c = 1; c <= cols; c++) {
+                String seat = rows[r] + String.valueOf(c);    // Harf ile sayiyi birlestirip koltuk adini olusturur (A1, A2)
+                // Koltuk doluysa [X], bossa [ ] yazar
+                if (isSeatTaken(movieName, showTime, seat)) {
+                    System.out.print("[X] ");
+                } else {
+                    System.out.print("[ ] ");
+                }
+            }
+            System.out.println();
+        }
+        // Isaretlerin ne anlama geldigini altina yazar
+        System.out.println("([X] = Occupied, [ ] = Available)");
+    }
+
+    // 3. Bileti iptal edip yigina atar ve siradaki musteriye haber verir
+    public void cancelTicketAndNotifyQueue(int ticketId) {
+        Ticket target = ticketList.findTicket(ticketId);    // Iptal edilecek bileti ID'sine gore listede arar
+        if (target == null) {                              // Boyle bir bilet yoksa uyari verip metoddan cikar
+            System.out.println("Ticket ID " + ticketId + " not found.");
+            return;
+        }
+
+        // Bileti aktif bilet listesinden siler
+        ticketList.removeTicket(ticketId);
+
+        // Iptal bilgilerini ve o anki zamani tutan yeni bir iptal kaydi olusturur
+        CancellationRecord record = new CancellationRecord(
+                target.getTicketId(),
+                target.getCustomerName(),
+                System.currentTimeMillis()
+        );
+        // Olusturulan iptal kaydini stack'in en ustune ekler
+        cancellationStack.push(record);
+        System.out.println("Cancelled Ticket ID " + ticketId + " and added to CancellationStack.");
+
+        // Bekleme kuyrugundaki ilk kisiyi FIFO mantigiyla cikarir
+        SeatRequest nextWaiting = seatQueue.dequeue();
+
+        // Kuyrukta bekleyen biri varsa bosalan koltugu ona onerir
+        if (nextWaiting != null) {
+            System.out.println("Seat " + target.getSeatNumber() + " is now free! Offered to waiting Customer ID: "
+                    + nextWaiting.getCustomerId() + " (" + nextWaiting.getMovieName() + ")");
+        } else {
+            System.out.println("Seat " + target.getSeatNumber() + " is now free. No customers in waiting queue.");
+        }
+    }
+
+    // 4. Stack'teki son iptali geri alip bileti tekrar aktif listeye ekler
+    public void undoLastCancellation(String movieName, String seatNumber, String showTime) {
+        // En son iptal edilen kaydi stack'in en ustunden ceker (LIFO)
+        CancellationRecord last = cancellationStack.pop();
+
+        // Stack bossa geri alinacak kayit yok deyip cikar
+        if (last == null) {
+            System.out.println("No cancellation record to undo.");
+            return;
+        }
+
+        // Iptal kaydindaki ID ve isimle bileti tekrar olusturur
+        Ticket restored = new Ticket(
+                last.getTicketId(),
+                last.getCustomerName(),
+                movieName,
+                seatNumber,
+                showTime
+        );
+        // Geri alinan bileti tekrar aktif bilet listesine ekler
+        addTicket(restored);
+        System.out.println("Undo successful: Ticket ID " + last.getTicketId() + " restored to active list.");
     }
 }

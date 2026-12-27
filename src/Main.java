@@ -208,5 +208,22 @@ public class Main {
         // 7. Tum biletleri seans saatine gore siralayip yazdirma
         System.out.println("\n--- Tickets Sorted by Showtime ---");
         cinemaSystem.printSortedTicketsByShowTime();
+
+        System.out.println("\n=== CREATIVITY FEATURES DEMO ===");
+
+        // 1) Ayni koltuga ikinci bilet eklemeye calis (engelleyecek)
+        cinemaSystem.addTicket(new Ticket(311, "Selinay Keser", "Life Is Beautiful", "A5", "20:30"));
+
+        // 2) Seans icin koltuk haritasini goster (A5 ve A6 [X] gorunecek)
+        cinemaSystem.printSeatMap("Life Is Beautiful", "20:30");
+
+        // 3) 301 nolu bileti iptal et (Stack'e gider, Queue'daki siradaki musteriye haber verir)
+        cinemaSystem.cancelTicketAndNotifyQueue(301);
+
+        // 4) Iptal sonrasi haritayi tekrar goster (A5 bosalmis olacak)
+        cinemaSystem.printSeatMap("Life Is Beautiful", "20:30");
+
+        // 5) Son iptali geri al (Undo)
+        cinemaSystem.undoLastCancellation("Life Is Beautiful", "A5", "20:30");
     }
 }
