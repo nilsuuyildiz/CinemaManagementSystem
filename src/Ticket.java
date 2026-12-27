@@ -9,7 +9,7 @@ public class Ticket {
     private String customerName;  // Alan kisinin adi
     private String movieName;    // Filmin adi
     private String seatNumber;  // Koltuk numarasi
-    private String showTime;  // Filmin seans saati
+    private String showTime;   // Filmin seans saati
 
     // Yeni bir Ticket nesnesi olusturulurken calisan constructor
     public Ticket(int ticketId, String customerName, String movieName, String seatNumber, String showTime) {
@@ -53,14 +53,14 @@ public class Ticket {
         if (showTime == null || !showTime.contains(":")) {
             return Integer.MAX_VALUE;   // Saat bos veya hatali girilirse siralamada en sona atar
         }
-        String[] parts = showTime.split(":");  // Saati ikiye boler
+        String[] parts = showTime.split(":");                  // Saati ikiye boler
         // String deger aldigim icin bunlari en alt satırdaki islemi yapabilmek icin integer'a cevirmem lazim
-        int hours = Integer.parseInt(parts[0].trim());  // Ilk parcayi integer'a cevirir
-        int minutes = Integer.parseInt(parts[1].trim());  // Ikinci parcayı integer'a cevirir
+        int hours = Integer.parseInt(parts[0].trim());              // Ilk parcayi integer'a cevirir
+        int minutes = Integer.parseInt(parts[1].trim());           // Ikinci parcayı integer'a cevirir
         return hours * 60 + minutes;
     }
 
-    // Object sinifindan alinan toString() metodunu ozellestiririz
+    // Object sinifindan alinan toString() metodunu ozellestirdim
     @Override
     public String toString() {
         return "Ticket ID: " + ticketId

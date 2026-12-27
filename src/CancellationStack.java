@@ -6,8 +6,9 @@
 // Iptal edilen biletlerin LIFO ile yoneten Stack sinifi
 public class CancellationStack {
 
-    class Node {                   // Yigindaki her bir dugumu temsil eden ic sinif
-        CancellationRecord data;  // Bu dugumun icinde saklanan iptal kaydi nesnesi
+    // Yigindaki her bir dugumu temsil eden ic sinif
+    class Node {
+        CancellationRecord data;  // Bu dugumun icindeki iptal kaydi nesnesi
         Node next;               // Yiginda bu dugumun hemen altindaki dugumu gosteren referans
 
         // Yeni bir dugum olusturulurken calisan constructor
@@ -36,7 +37,7 @@ public class CancellationStack {
             return;
         }
 
-        Node newNode = new Node(record);  // Gelen iptal kaydini icine koyarak yeni bir dugum olusturur
+        Node newNode = new Node(record);  // Node sinifindan yeni bir nesne olusturup icine disaridan gonderdigim nesneyi koyar  (instance olusturdum)
         newNode.next = top;              // Yeni dugumun altina (next), su anki tepe dugumunu (top) baglar
         top = newNode;                  // Artık en tepeye yeni eklenen dugum olduğu icin top isaretcisini ona kaydirir ve bu satirin ustteki satirdan sonra olmasi lazim yoksa eski top kaybolur
         count++;
@@ -50,7 +51,7 @@ public class CancellationStack {
         }
 
         CancellationRecord removed = top.data;  // Yigindan cikarmadan once en tepedeki kaydi kaybetmemek icin gecici degiskende saklariz
-        top = top.next;  // top isaretcisini bir alttaki dugume kaydir eski tepe dugumu yigindan cıkarilir
+        top = top.next;                        // top isaretcisini bir alttaki dugume kaydir, eski tepe dugumu yigindan cıkarilir
         count--;
         return removed;
     }
@@ -69,14 +70,15 @@ public class CancellationStack {
         return count;
     }
 
-    public void printStack() {   // Yigindaki tum iptal kayitlarini en yeni iptalden yani en tepeden en alta dogru konsola yazdirir
+    // Yigindaki tum iptal kayitlarini en yeni iptalden yani en tepeden en alta dogru konsola yazdirir
+    public void printStack() {
         if(isEmpty()) {
             System.out.println("Stack is empty");
             return;
         }
 
-        Node currNode = top;                       // Yazdirmaya yiginin en tepesindeki dugumden basla
-        while(currNode != null) {                 // Yiginin en altina (null) ulasana kadar dugumleri sirayla gez
+        Node currNode = top;                       // Yazdirmaya yiginin en tepesindeki dugumden baslar
+        while(currNode != null) {                 // Yiginin en altina (null) ulasana kadar dugumleri sirayla gezer
             System.out.println(currNode.data);   // CancellationRecord icindeki toString() metodunu kullanarak alt alta yazdirir
             currNode = currNode.next;
         }
